@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DIYER public catalog 1.0 core fields",
+  "type": "object",
+  "required": ["schema_version", "projects", "sources", "components", "bomItems", "suppliers", "productOffers", "procurementPlans", "manufacturingServices", "guides"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "projects": {"type": "array", "items": {"$ref": "#/$defs/namedPage"}},
+    "sources": {"type": "array", "items": {"$ref": "#/$defs/entity"}},
+    "components": {"type": "array", "items": {"$ref": "#/$defs/namedPage"}},
+    "bomItems": {"type": "array", "items": {"$ref": "#/$defs/bomItem"}},
+    "suppliers": {"type": "array", "items": {"$ref": "#/$defs/namedPage"}},
+    "productOffers": {"type": "array", "items": {"$ref": "#/$defs/offer"}},
+    "procurementPlans": {"type": "array", "items": {"$ref": "#/$defs/plan"}},
+    "manufacturingServices": {"type": "array", "items": {"$ref": "#/$defs/entity"}},
+    "guides": {"type": "array", "items": {"$ref": "#/$defs/namedPage"}}
+  },
+  "$defs": {
+    "text": {"type": "string", "minLength": 1},
+    "entity": {
+      "type": "object",
+      "required": ["id"],
+      "properties": {"id": {"$ref": "#/$defs/text"}}
+    },
+    "namedPage": {
+      "$ref": "#/$defs/entity",
+      "required": ["slug", "title"],
+      "properties": {"slug": {"$ref": "#/$defs/text"}, "title": {"$ref": "#/$defs/text"}}
+    },
+    "bomItem": {
+      "$ref": "#/$defs/entity",
+      "required": ["project_id", "component_id", "quantity", "unit"],
+      "properties": {
+        "project_id": {"$ref": "#/$defs/text"},
+        "component_id": {"$ref": "#/$defs/text"},
+        "quantity": {"type": "number", "exclusiveMinimum": 0},
+        "unit": {"$ref": "#/$defs/text"}
+      }
+    },
+    "offer": {
+      "$ref": "#/$defs/entity",
+      "required": ["component_id", "supplier_id", "url"],
+      "properties": {
+        "component_id": {"$ref": "#/$defs/text"},
+        "supplier_id": {"$ref": "#/$defs/text"},
+        "url": {"type": "string", "format": "uri"},
+        "affiliate_program_id": {"type": ["string", "null"]}
+      }
+    },
+    "plan": {
+      "$ref": "#/$defs/entity",
+      "required": ["project_id", "slug", "rows"],
+      "properties": {
+        "project_id": {"$ref": "#/$defs/text"},
+        "slug": {"$ref": "#/$defs/text"},
+        "rows": {"type": "array", "items": {"type": "object"}}
+      }
+    }
+  }
+}

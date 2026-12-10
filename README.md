@@ -7,6 +7,7 @@ DIYER documents open DIY projects, parts, sourcing and manufacturing. This repos
 - [Browse published projects](https://diyer.tech/projects/)
 - [Find suppliers and manufacturing services](https://diyer.tech/suppliers/)
 - [Read the machine-readable catalog guide](https://diyer.tech/for-ai/)
+- [Validate the public catalog export](docs/catalog.md)
 
 The [WLED bench light](https://diyer.tech/projects/wled-seven-pixel-bench-light/), [Meshtastic two-node bench project](https://diyer.tech/projects/meshtastic-xiao-two-node-bench-test/) and [SO-101 follower gripper assembly](https://diyer.tech/projects/so101-follower-gripper-assembly/) show how projects connect to parts and sources.
 
